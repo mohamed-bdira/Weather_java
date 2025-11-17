@@ -1,0 +1,137 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    height: 100vh;
+    width: 100vw;
+    background: radial-gradient(circle at top, #2b8574, #0c2d2a 70%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 40px;
+    color: white;
+    overflow: hidden;
+}
+
+/* Input section */
+.meteo_choice {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 22px;
+    padding: 25px 45px;
+    width: 55%;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(14px) saturate(180%);
+    animation: fadeIn 0.7s ease forwards;
+}
+
+.meteo_choice h1 {
+    margin-bottom: 18px;
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.meteo_choice input {
+    width: 75%;
+    padding: 16px;
+    border-radius: 40px;
+    border: none;
+    text-align: center;
+    font-size: 1.05rem;
+    outline: none;
+    color: #0c2d2a;
+    background: #ffffffea;
+    box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.2);
+}
+
+.meteo_choice input::placeholder {
+    color: #5f7d77;
+}
+
+.meteo_choice button {
+    margin-top: 18px;
+    padding: 12px 32px;
+    border: none;
+    border-radius: 40px;
+    background: linear-gradient(135deg, #1e6f57, #3ed1a2);
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+}
+
+.meteo_choice button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+/* Weather Cards Section */
+.weather {
+    margin-top: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    overflow-x: auto;
+    gap: 25px;
+    padding: 20px;
+    width: 90%;
+    justify-content: flex-start;
+}
+
+/* Hide scrollbar but keep scroll functionality */
+.weather::-webkit-scrollbar {
+    display: none;
+}
+
+/* Each card */
+.weather-card {
+    flex: 1 0 250px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 22px;
+    padding: 20px;
+    color: white;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(16px) saturate(190%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.weather-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.weather-card h1,
+.weather-card h2 {
+    text-align: center;
+    margin: 8px 0;
+}
+
+.weather-card h1 {
+    color: #9af5ff;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.weather-card img {
+    width: 85px;
+    margin-top: 12px;
+    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.9));
+}
+
+/* Subtle fade animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
