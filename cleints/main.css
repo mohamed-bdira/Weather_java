@@ -1,137 +1,125 @@
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: "Poppins", sans-serif;
+    font-family: "Montserrat", sans-serif;
 }
 
 body {
-    height: 100vh;
-    width: 100vw;
-    background: radial-gradient(circle at top, #2b8574, #0c2d2a 70%);
+    min-height: 100vh;
+    background: #f5f6fa;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
-    padding-top: 40px;
-    color: white;
-    overflow: hidden;
+    padding: 40px 0;
+    color: #2f3640;
 }
 
-/* Input section */
+
 .meteo_choice {
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 22px;
-    padding: 25px 45px;
-    width: 55%;
-    text-align: center;
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
-    backdrop-filter: blur(14px) saturate(180%);
-    animation: fadeIn 0.7s ease forwards;
+    width: 80%;
+    max-width: 800px;
+    padding: 25px;
+
+    background: white;
+    border-radius: 14px;
+    border: 1px solid #dcdde1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.08);
 }
 
 .meteo_choice h1 {
-    margin-bottom: 18px;
     font-size: 2rem;
-    font-weight: 600;
-    letter-spacing: 1px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #273c75;
 }
 
 .meteo_choice input {
-    width: 75%;
-    padding: 16px;
-    border-radius: 40px;
-    border: none;
-    text-align: center;
-    font-size: 1.05rem;
+    width: 70%;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid #dcdde1;
+    font-size: 1.1rem;
     outline: none;
-    color: #0c2d2a;
-    background: #ffffffea;
-    box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.2);
+    transition: 0.2s;
 }
 
-.meteo_choice input::placeholder {
-    color: #5f7d77;
+.meteo_choice input:focus {
+    border-color: #487eb0;
+    box-shadow: 0 0 6px rgba(72,126,176,0.3);
 }
 
 .meteo_choice button {
     margin-top: 18px;
-    padding: 12px 32px;
+    padding: 12px 28px;
+
     border: none;
-    border-radius: 40px;
-    background: linear-gradient(135deg, #1e6f57, #3ed1a2);
+    border-radius: 8px;
+    background: #487eb0;
     color: white;
     font-size: 1rem;
-    font-weight: bold;
+    font-weight: 600;
     cursor: pointer;
-    transition: all 0.25s ease;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+    transition: 0.25s ease;
 }
 
 .meteo_choice button:hover {
-    transform: translateY(-3px) scale(1.05);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    background: #40739e;
+    transform: translateY(-3px);
 }
 
-/* Weather Cards Section */
+
 .weather {
     margin-top: 40px;
-    display: flex;
-    flex-wrap: wrap;
-    overflow-x: auto;
-    gap: 25px;
-    padding: 20px;
-    width: 90%;
-    justify-content: flex-start;
+    width: 80%;
+    max-width: 800px;
+
+    background: white;
+    border-radius: 14px;
+    border: 1px solid #dcdde1;
+    padding: 25px;
+
+    box-shadow: 0 6px 25px rgba(0,0,0,0.07);
 }
 
-/* Hide scrollbar but keep scroll functionality */
-.weather::-webkit-scrollbar {
-    display: none;
+
+.weather-item {
+    font-size: 1.3rem;
+    margin: 18px 0;
+    border-left: 4px solid #487eb0;
+    padding-left: 12px;
+    color: #2f3640;
 }
 
-/* Each card */
-.weather-card {
-    flex: 1 0 250px;
-    background: rgba(255, 255, 255, 0.18);
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    border-radius: 22px;
-    padding: 20px;
-    color: white;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-    backdrop-filter: blur(16px) saturate(190%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    transition: transform 0.35s ease, box-shadow 0.35s ease;
+
+.weather-item span.label {
+    font-weight: 700;
+    color: #273c75;
 }
 
-.weather-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+
+.weather img {
+    width: 100px;
+    display: block;
+    margin: 25px auto 0 auto;
 }
 
-.weather-card h1,
-.weather-card h2 {
-    text-align: center;
-    margin: 8px 0;
+
+.loading {
+    margin-top: 20px;
+    font-size: 1.5rem;
+    color: #487eb0;
+    animation: blink 1.2s infinite;
 }
 
-.weather-card h1 {
-    color: #9af5ff;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-}
-
-.weather-card img {
-    width: 85px;
-    margin-top: 12px;
-    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.9));
-}
-
-/* Subtle fade animation */
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+@keyframes blink {
+    0% { opacity: 0.2; }
+    50% { opacity: 1; }
+    100% { opacity: 0.2; }
 }

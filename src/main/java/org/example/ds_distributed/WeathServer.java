@@ -10,7 +10,7 @@ public class WeathServer {
             server.start();
 
             System.out.println("Server Started on ws://localhost:8080/ws/weather");
-            new WeatherThread().start();
+            new WeathThread().start();
             Thread.currentThread().join();
         }catch (Exception e){
             e.printStackTrace();
