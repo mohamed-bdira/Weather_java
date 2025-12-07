@@ -2,8 +2,7 @@ package org.example.ds_distributed;
 
 import org.glassfish.tyrus.server.Server;
 public class WeathServer {
-
-    public static Server server = new Server("localhost", 8080, "/ws", null, WeathEnd.class);
+    public static Server server = new Server("0.0.0.0", 8080, "/ws", null, WeathEnd.class);
 
     public static void main(String[] args)  {
         try{
