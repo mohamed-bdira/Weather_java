@@ -8,7 +8,7 @@ import java.net.URL;
 import java.util.Map;
 
 public class WeathThread extends Thread {
-    public String apikey = "ad522cd61e784bb6ab1205532251711";
+    public String apikey = "da7a3ff883e3423fad5212638251711";
     @Override
     public void run() {
         while(true){
